@@ -3,9 +3,35 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="./index.css">
   <title>Library app</title>
 </head>
 <body>
+
+  <main>
+    <section class="sidebar">
+      <div class="top">
+        <button class="btn side-btn">My Books</button>
+        <button class="btn side-btn">Unread</button>
+        <button class="btn side-btn">Read</button>
+      </div>
+      <div class="footer">
+        &copy;AMOB 2025
+      </div>
+    </section>
+      
+    <section class="shelf">
+      <div class="book">
+        <div>
+          <p class="title">Book Title</p>
+          <span>By</span>
+          <p class="author">Book Author</p>
+          <p class="pages">250 pages</p>
+        </div>
+        <button class="btn unread">Unread</button>
+      </div>
+    </section>
+  </main>
   
   <script src="./library.js"></script>
 </body>
