@@ -11,9 +11,9 @@
   <main>
     <section class="sidebar">
       <div class="top">
-        <button class="btn side-btn">My Books</button>
-        <button class="btn side-btn">Unread</button>
-        <button class="btn side-btn">Read</button>
+        <button class="btn side-btn" id="my-books-btn">My Books</button>
+        <button class="btn side-btn" id="unread-btn">Unread</button>
+        <button class="btn side-btn" id="read-btn">Read</button>
       </div>
       <div class="footer">
         &copy;AMOB 2025
@@ -28,10 +28,12 @@
           <p class="author">Book Author</p>
           <p class="pages">250 pages</p>
         </div>
-        <button class="btn unread">Unread</button>
+        <button class="btn unread" id="status-btn">Unread</button>
       </div>
     </section>
   </main>
+
+  <button class="btn add-btn" id="addbtn">+</button>
   
   <script src="./library.js"></script>
 </body>

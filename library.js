@@ -1,3 +1,8 @@
+const myBooksBtn = document.querySelector("#my-books-btn")
+const unreadBtn = document.querySelector("#unread-btn")
+const readBtn = document.querySelector("#read-btn")
+const statusBtn = document.querySelector("#status-btn")
+
 const myLibrary = [];
 
 function Book(title, author, pages, read, id) {
