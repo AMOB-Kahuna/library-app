@@ -1,13 +1,10 @@
-const myBooksBtn = document.querySelector("#my-books-btn")
-const unreadBtn = document.querySelector("#unread-btn")
-const readBtn = document.querySelector("#read-btn")
-const statusBtn = document.querySelector("#status-btn")
-const addBtn = document.querySelector("#add-btn")
+const navs = document.querySelectorAll(".nav")
 const shelf = document.querySelector("#shelf")
 
+let activeNav = "all-books"
 const myLibrary = []
-const booksRead = []
-const booksUnread = []
+let booksRead, booksUnread
+
 
 function Book(title, author, pages, read, id) {
   // the constructor...
@@ -19,7 +16,7 @@ function Book(title, author, pages, read, id) {
 }
 
 Book.prototype.changeStatus = function() {
-  console.log(`Hello I'm ${this.title}`)
+  this.read = !this.read
 }
 
 function addBookToLibrary(title, author, pages, read) {
@@ -28,34 +25,114 @@ function addBookToLibrary(title, author, pages, read) {
   myLibrary.push(newBook)
 }
 
+function getReadAndUnreadBooks() {
+  if (myLibrary.length > 0) {
+    booksRead = myLibrary.filter(book => book.read)
+    booksUnread = myLibrary.filter(book => !book.read)
+  }
+}
+
+addBookToLibrary("The Hobbit", "J.R.R. Translein", 256, false)
+addBookToLibrary("The Queen", "Robert Downey", 120, true)
+addBookToLibrary("Avengers", "Greg Belanti", 900, true)
+addBookToLibrary("Antman", "Posiedon", 300, false)
+addBookToLibrary("The Hobbit", "J.R.R. Translein", 256, false)
+addBookToLibrary("The Queen", "Robert Downey", 120, true)
+addBookToLibrary("Avengers", "Greg Belanti", 900, true)
+addBookToLibrary("Antman", "Posiedon", 300, false)
 addBookToLibrary("The Hobbit", "J.R.R. Translein", 256, false)
 addBookToLibrary("The Queen", "Robert Downey", 120, true)
 addBookToLibrary("Avengers", "Greg Belanti", 900, true)
 addBookToLibrary("Antman", "Posiedon", 300, false)
 // console.log(myLibrary)
-for (let book of myLibrary) {
-  console.log(book.changeStatus())
-}
+// for (let book of myLibrary) {
+//   console.log(book.changeStatus())
+// }
 
 function displayBooksInShelf(library) {
-  library.map( book => {
-    
-    const bookElement = `
-      <div>
-        <p class="title">${book.title}</p>
-        <span>By</span>
-        <p class="author">${book.author}</p>
-        <p class="pages">${book.pages}</p>
-      </div>
-      <button class="btn ${book.read ? "read" : "unread"}" id="status-btn">${book.read ? "Read" : "Unread"}</button>
-    `
-
-    const bookContainer = document.createElement("div")
-    bookContainer.classList.add("book")
-    bookContainer.innerHTML = bookElement
-    shelf.appendChild(bookContainer)
-  })
+  if (library.length < 1) {
+    shelf.innerHTML = ""
+    const emptyShelfElement = document.createElement("div")
+    emptyShelfElement.textContent = "Shelf is empty"
+    emptyShelfElement.style.color = "#e43e3e"
+    shelf.appendChild(emptyShelfElement)
+  } else {
+    shelf.innerHTML = ""
+    library.map( book => {
+      
+      const bookElement = `
+        <div>
+          <p class="title">${book.title}</p>
+          <span>By</span>
+          <p class="author">${book.author}</p>
+          <p class="pages">${book.pages}</p>
+        </div>
+        <button 
+          class="btn ${book.read ? "read" : "unread"}"
+          id="status-btn"
+          data-status-id="${book.id}"
+        >
+          ${book.read ? "Read" : "Unread"}
+        </button>
+      `
+  
+      const bookContainer = document.createElement("div")
+      bookContainer.classList.add("book")
+      bookContainer.innerHTML = bookElement
+      shelf.appendChild(bookContainer)
+    })
+  }
 }
 
-displayBooksInShelf(myLibrary)
+function setActiveNav(activeNavId) {
+  for (let nav of navs) {
+    // console.log(nav.id)
+    if (nav.id === activeNavId) {
+      nav.classList.add("active")
+    } else {
+      nav.classList.remove("active")
+    }
+  }
+}
 
+getReadAndUnreadBooks()
+displayBooksInShelf(myLibrary)
+// console.log(booksRead)
+// console.log(booksUnread)
+
+document.addEventListener( 'click', e => {
+  if (e.target.id === "my-books-btn") {
+    if (!e.target.classList.contains("active")) {
+      activeNav = "all-books"
+      setActiveNav(e.target.id)
+      displayBooksInShelf(myLibrary)
+    }
+  } else if (e.target.id === "unread-btn") {
+    if (!e.target.classList.contains("active")) {
+      activeNav = "unread-books"
+      setActiveNav(e.target.id)
+      displayBooksInShelf(booksUnread)
+    }
+  } else if (e.target.id === "read-btn") {
+    if (!e.target.classList.contains("active")) {
+      activeNav = "read-books"
+      setActiveNav(e.target.id)
+      displayBooksInShelf(booksRead)
+    }
+  } else if (e.target.dataset.statusId) {
+    for (let book of myLibrary) {
+      if (book.id === e.target.dataset.statusId) {
+        book.changeStatus()
+      }
+    }
+
+    getReadAndUnreadBooks()
+    if (activeNav === "all-books") {
+      displayBooksInShelf(myLibrary)
+    } else if (activeNav === "read-books") {
+      displayBooksInShelf(booksRead)
+    } else if (activeNav === "unread-books") {
+      displayBooksInShelf(booksUnread)
+    }
+  }
+})
