@@ -130,6 +130,7 @@ document.addEventListener( 'click', e => {
   } else if (e.target.id === "add-btn") {
     formModal.style.display = "flex"
   } else if (e.target.id === "close-form-modal") {
+    e.preventDefault()
     formModal.style.display = "none"
   } else if (e.target.id === "form-add-btn") {
     e.preventDefault()
