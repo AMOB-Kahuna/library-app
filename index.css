@@ -134,4 +134,67 @@ main {
   justify-content: center;
   align-items: center;
   background-color: rgba(0, 0, 0, 0.4);
+  display: none;
+}
+
+form {
+  background-color: #ffebcd;
+  width: 20%;
+  padding: 20px;
+  border-radius: 20px;
+}
+
+label, input {
+  display: block;
+}
+
+input {
+  margin: 5px 0 20px;
+  height: 30px;
+  padding: 5px;
+  width: 100%;
+}
+
+form div {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  justify-content: center;
+}
+
+#status {
+  display: inline;
+  padding: 0;
+  margin: 0;
+  width: auto;
+}
+
+form label[for="status"] {
+  display: inline;
+}
+
+.form-add-btn,
+.close-form-modal {
+  font: inherit;
+  height: fit-content;
+  width: fit-content;
+  padding: 10px;
+  margin: 20px 0 10px;
+  border-radius: 10px;
+  color: #ffebcd;
+}
+
+form .btns {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+}
+
+.form-add-btn {
+  background-color: #a0ad2b;
+}
+
+.close-form-modal {
+  background-color: #e43e3e;
 }

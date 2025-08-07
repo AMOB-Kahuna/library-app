@@ -1,5 +1,7 @@
 const navs = document.querySelectorAll(".nav")
 const shelf = document.querySelector("#shelf")
+const formModal = document.querySelector("#add-book-modal")
+const newBookForm = document.querySelector("#new-book-form")
 
 let activeNav = "all-books"
 const myLibrary = []
@@ -95,6 +97,16 @@ function setActiveNav(activeNavId) {
   }
 }
 
+function rerenderBooksInShelf() {
+  if (activeNav === "all-books") {
+    displayBooksInShelf(myLibrary)
+  } else if (activeNav === "read-books") {
+    displayBooksInShelf(booksRead)
+  } else if (activeNav === "unread-books") {
+    displayBooksInShelf(booksUnread)
+  }
+}
+
 getReadAndUnreadBooks()
 displayBooksInShelf(myLibrary)
 // console.log(booksRead)
@@ -105,19 +117,19 @@ document.addEventListener( 'click', e => {
     if (!e.target.classList.contains("active")) {
       activeNav = "all-books"
       setActiveNav(e.target.id)
-      displayBooksInShelf(myLibrary)
+      rerenderBooksInShelf()
     }
   } else if (e.target.id === "unread-btn") {
     if (!e.target.classList.contains("active")) {
       activeNav = "unread-books"
       setActiveNav(e.target.id)
-      displayBooksInShelf(booksUnread)
+      rerenderBooksInShelf()
     }
   } else if (e.target.id === "read-btn") {
     if (!e.target.classList.contains("active")) {
       activeNav = "read-books"
       setActiveNav(e.target.id)
-      displayBooksInShelf(booksRead)
+      rerenderBooksInShelf()
     }
   } else if (e.target.dataset.statusId) {
     for (let book of myLibrary) {
@@ -125,14 +137,25 @@ document.addEventListener( 'click', e => {
         book.changeStatus()
       }
     }
-
     getReadAndUnreadBooks()
-    if (activeNav === "all-books") {
-      displayBooksInShelf(myLibrary)
-    } else if (activeNav === "read-books") {
-      displayBooksInShelf(booksRead)
-    } else if (activeNav === "unread-books") {
-      displayBooksInShelf(booksUnread)
-    }
+    rerenderBooksInShelf()
+  } else if (e.target.id === "add-btn") {
+    formModal.style.display = "flex"
+  } else if (e.target.id === "close-form-modal") {
+    formModal.style.display = "none"
+  } else if (e.target.id === "form-add-btn") {
+    e.preventDefault()
+    const bookForm = new FormData(newBookForm)
+
+    console.log(bookForm.get("title"))
+    const title = bookForm.get("title")
+    const author = bookForm.get("author")
+    const pages = bookForm.get("pages")
+    const read = bookForm.get("status")
+
+    addBookToLibrary(title, author, pages, read)
+    getReadAndUnreadBooks()
+    formModal.style.display = "none"
+    rerenderBooksInShelf()
   }
 })
