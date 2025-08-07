@@ -34,18 +34,6 @@ function getReadAndUnreadBooks() {
   }
 }
 
-addBookToLibrary("The Hobbit", "J.R.R. Translein", 256, false)
-addBookToLibrary("The Queen", "Robert Downey", 120, true)
-addBookToLibrary("Avengers", "Greg Belanti", 900, true)
-addBookToLibrary("Antman", "Posiedon", 300, false)
-addBookToLibrary("The Hobbit", "J.R.R. Translein", 256, false)
-addBookToLibrary("The Queen", "Robert Downey", 120, true)
-addBookToLibrary("Avengers", "Greg Belanti", 900, true)
-addBookToLibrary("Antman", "Posiedon", 300, false)
-addBookToLibrary("The Hobbit", "J.R.R. Translein", 256, false)
-addBookToLibrary("The Queen", "Robert Downey", 120, true)
-addBookToLibrary("Avengers", "Greg Belanti", 900, true)
-addBookToLibrary("Antman", "Posiedon", 300, false)
 // console.log(myLibrary)
 // for (let book of myLibrary) {
 //   console.log(book.changeStatus())
